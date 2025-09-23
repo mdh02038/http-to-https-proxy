@@ -27,8 +27,8 @@ jobs:
           VERSION=nightly
         fi
 
-        echo "name=version::${VERSION}" >> $GITHUB_OUTPUT
-        echo "name=platforms::${DOCKER_PLATFORMS}" >> $GITHUB_OUTPUT
+        echo "name=version::${VERSION}" >> "$GITHUB_OUTPUT"
+        echo "name=platforms::${DOCKER_PLATFORMS}" >> "$GITHUB_OUTPUT"
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v3
     - name: Available platforms
