@@ -27,8 +27,8 @@ jobs:
           VERSION=nightly
         fi
 
-        echo "name=version::${VERSION}" >> "$GITHUB_ENV"
-        echo "name=platforms::${DOCKER_PLATFORMS}" >> "$GITHUB_ENV"
+        echo "version=${VERSION}" >> "$GITHUB_ENV"
+        echo "platforms=${DOCKER_PLATFORMS}" >> "$GITHUB_ENV"
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v3
     - name: Available platforms
