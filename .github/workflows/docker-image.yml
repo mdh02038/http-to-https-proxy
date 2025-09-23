@@ -27,8 +27,8 @@ jobs:
           VERSION=nightly
         fi
 
-        echo "version=${VERSION}" >> "$GITHUB_ENV"
-        echo "docker_platforms=${DOCKER_PLATFORMS}" >> "$GITHUB_ENV"
+        echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+        echo "docker_platforms=${DOCKER_PLATFORMS}" >> "$GITHUB_OUTPUT"
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v3
     - name: Login to DockerHub
@@ -41,6 +41,6 @@ jobs:
       with:
         context: .
         push: true
-        tags: raquette/http-to-https-proxy:$tag
-        platforms: $docker_platforms
+        tags: raquette/http-to-https-proxy:${{ steps.prepare.outputs.VERSION }}
+        platforms: ${{ steps.prepare.outputs.docker_platforms }}
 
