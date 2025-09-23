@@ -20,12 +20,12 @@ jobs:
         DOCKER_PLATFORMS=linux/amd64,linux/arm64
         VERSION=edge
 
-        echo ${github.ref}
-        echo ${github.ref_name}
+        echo "${{github.ref}}"
+        echo "${{github.ref_name}}"
         if [ ${{github.ref}} == "refs/tags/*" ]; then
           VERSION=${{github.ref_name}}
-          echo ${github.ref}
-          echo $VERSION
+          echo "${{github.ref}}"
+          echo "$VERSION"
         fi
         if [ "${{ github.event_name }}" == "schedule" ]]; then
           VERSION=nightly
