@@ -27,7 +27,7 @@ jobs:
           echo ${github.ref}
           echo $VERSION
         fi
-        if [ "${{ github.event_name }" == "schedule" ]]; then
+        if [ "${{ github.event_name }}" == "schedule" ]]; then
           VERSION=nightly
         fi
 
