@@ -40,9 +40,12 @@ jobs:
         password: ${{ secrets.DOCKER_PASSWORD }}
     - name: build the image
       uses: docker/build-push-action@v5 
+      env:
+        TAG: ${{ steps.prepare.outputs.version }}
+        PLATFORMS: ${{ steps.prepare.outputs.platforms }} 
       with:
         context: .
         push: true
-        tags: raquette/http-to-https-proxy:${{ steps.prepare.outputs.version }}
-        platforms: ${{ steps.prepare.outputs.platforms }} 
+        tags: raquette/http-to-https-proxy:$TAG
+        platforms: $PLATFORMS
 
